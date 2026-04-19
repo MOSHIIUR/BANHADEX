@@ -1,0 +1,48 @@
+### model
+model_name_or_path: OpenGVLab/InternVL3-2B-hf #OpenGVLab/InternVL3-2B # OpenGVLab/InternVL3-2B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 64
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target: all
+# freeze_multi_modal_projector: false
+# freeze_vision_tower: false
+
+### dataset
+dataset: bcr
+template: intern_vl
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 16
+
+### output
+output_dir: saves/intervl3-2b/lora/sft
+logging_steps: 1
+save_steps: 2400000
+plot_loss: true
+overwrite_output_dir: true
+
+
+### train
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+num_train_epochs: 4.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+ddp_timeout: 180000000
+report_to: wandb
+run_name: intervl3-full-finetune-banglaprotha-E4
+#gradient_checkpointing: true
+
+### eval
+# eval_dataset: c4_demo
+# val_size: 0.1
+# per_device_eval_batch_size: 1
+# eval_strategy: steps

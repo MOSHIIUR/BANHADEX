@@ -1,0 +1,54 @@
+### model
+model_name_or_path:  llava-hf/llava-1.5-7b-hf
+# quantization_bit: 4
+# quantization_method: bnb
+# double_quantization: false
+trust_remote_code: true
+
+### method
+### method
+stage: sft
+do_train: true
+finetuning_type: freeze # lora
+# lora_rank: 64
+# lora_alpha: 64
+# lora_dropout: 0.05
+# lora_target: all
+freeze_multi_modal_projector: false
+freeze_language_model: true
+# freeze_vision_tower: false
+
+### dataset
+dataset: chitrojera # banglaprotha
+template: llava
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 1
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/llava-1_5-finetune-v3/lora/sft
+logging_steps: 1
+save_steps: 2400000
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+num_train_epochs: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+ddp_timeout: 180000000
+run_name: llava-lora-finetune-chitrojera-v0
+
+# wandb
+# report_to: wandb
+
+### eval
+# val_size: 0.1
+# per_device_eval_batch_size: 1
+# eval_strategy: steps
+# eval_steps: 500

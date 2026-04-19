@@ -1,0 +1,13 @@
+### Note: DO NOT use quantized model or quantization_bit when merging lora adapters
+
+### model
+model_name_or_path: OpenGVLab/InternVL3-8B-hf
+adapter_name_or_path: saves/intern
+template: intern_vl
+trust_remote_code: true
+
+### export
+export_dir: output/intern
+export_size: 5
+export_device: cpu  # choices: [cpu, auto]
+export_legacy_format: false
